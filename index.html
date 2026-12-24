@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Et si ? Nouamane Lachhab, développeur</title>
+<meta name="description" content="Nouamane Lachhab, développeur en master de cyberdéfense. Six applications pour Orange France et un studio de production vidéo, à visiter en 3D.">
+<meta property="og:title" content="Et si ? Nouamane Lachhab, développeur">
+<meta property="og:description" content="Suivez la bille : missions, cybersécurité et un studio vidéo.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffc531'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23e8344e'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* une bille, un circuit continu, une étiquette par arrêt */
+:root{--encre:#1f1a3d;--carte:#fff;--gris:#5c587a;--bille:#e8344e;--jaune:#ffc531;--trait:#dcd9ea;--d:'Bowlby One',Impact,sans-serif;--c:'Instrument Sans',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{background:var(--jaune)}body{color:var(--encre);font:16px/1.5 var(--c);overflow-x:hidden}
+h1,h2{font-family:var(--d);font-weight:400;line-height:1;text-wrap:balance}
+button{font:600 14px/1.2 var(--c);color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--bille);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
+header{position:fixed;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:2;pointer-events:none}
+header>*{pointer-events:auto;background:var(--carte);border-radius:99px;border:0;padding:0 14px;min-height:40px;display:flex;align-items:center}
+#rail{gap:0;padding:0 6px}#rail a{width:24px;height:40px;display:grid;place-items:center}#rail a::before{content:'';width:8px;height:8px;border-radius:9px;background:var(--trait);transition:.25s}#rail a.la::before{background:var(--bille);width:14px;height:14px}
+section{min-height:150vh;min-height:150svh;display:flex;align-items:flex-end;padding:0 12px 14px}
+section:last-of-type{min-height:100vh;min-height:100svh}
+.carte{position:sticky;bottom:14px;width:100%;max-width:470px;background:var(--carte);border-radius:22px;padding:18px 18px 20px}
+.carte h2{font-size:clamp(25px,7vw,36px);margin:4px 0 10px}.ou{font-size:14px;font-weight:600;color:var(--gris)}
+.choix{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}.choix button{background:none;border:2px solid var(--trait);border-radius:99px;padding:9px 12px}.choix button[aria-pressed=true]{background:var(--encre);border-color:var(--encre);color:#fff}
+.dit{min-height:4.5em}details{margin:12px 0;border-top:2px solid var(--trait);border-bottom:2px solid var(--trait);padding:10px 0}summary{font-weight:700;cursor:pointer}details p{margin-top:8px;font-size:15px}.carte{max-height:calc(100vh - 78px);max-height:calc(100svh - 78px);overflow-y:auto}.liens{display:flex;flex-wrap:wrap;gap:8px}.liens a,.liens button{background:var(--encre);color:#fff;border:0;border-radius:99px;padding:11px 15px;text-decoration:none;font:600 14px/1.2 var(--c)}.petit{font-size:14px;color:var(--gris);margin-top:10px}
+@media(min-width:800px){section{padding:0 40px 40px}.carte{bottom:40px;padding:26px 28px}}
+</style>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header><button id="son" aria-pressed="false">Son : non</button><nav id="rail" aria-label="Arrêts du circuit"></nav></header>
+<main>
+<section id="depart" data-n="Départ"><div class="carte">
+<style>h1{font-size:clamp(58px,19vw,104px);margin-bottom:10px}h1 span{color:var(--bille)}</style>
+<h1>Et si <span>?</span></h1>
+<p>Je suis <b>Nouamane Lachhab</b>, développeur. Presque 5 ans d'applications critiques, un master en cyberdéfense en cours, et un studio de production vidéo que je pilote à côté.</p>
+<div class="liens" style="margin-top:12px"><button data-ouvre="d-studio">Visiter le studio</button><button data-ouvre="d-missions">Lire mes missions</button></div>
+<p class="petit" style="margin-top:14px"><b>Ou faites défiler : la bille est une idée, elle vous guide.</b></p>
+</div></section>
+
+<section id="cgi" data-n="CGI"><div class="carte">
+<p class="ou">CGI, consultant IT, 2022-2023</p><h2>Mettre de l'ordre</h2>
+<p>Des référentiels qui ne disaient pas la même chose, un inventaire de plusieurs milliers d'équipements plein de doublons. J'ai écrit les programmes PHP qui les synchronisent chaque jour et nettoient les écarts.</p>
+</div></section>
+
+<section id="orange" data-n="Orange"><div class="carte">
+<p class="ou">Sofrecom, pour la DSI d'Orange France, 2023-2026<br>Développeur full-stack PHP / Java</p><h2>Quand ça ne doit pas tomber</h2>
+<div class="choix" id="projets"></div><p class="dit" id="projet" aria-live="polite"></p>
+<style>#technos{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#technos li{background:#ffe3d1;color:#7a2c00;border-radius:7px;padding:4px 9px;font-size:14px;font-weight:600}</style>
+<ul id="technos" aria-label="Technologies du projet"></ul>
+<div class="liens" style="margin-top:14px"><button data-ouvre="d-missions">Lire les missions en détail</button></div>
+</div></section>
+
+<section id="securite" data-n="Sécurité"><div class="carte">
+<p class="ou">Master 2 Cyber-Défense, INSA Hauts-de-France / UPHF</p><h2>Et si on coupait les contrôles ?</h2>
+<div class="choix"><button id="porte" aria-pressed="true">Contrôles : oui</button></div>
+<p class="dit" id="garde" aria-live="polite"></p>
+<p class="petit">Construits en équipe pendant le master : TrustChain, un validateur de certificats X.509 écrit à la main, et un chatbot RAG protégé contre la fuite de données.</p>
+<details><summary>La même règle dans mon studio</summary>
+<p>Trois rôles contrôlés par la base elle-même. Des règles testées avant chaque mise en ligne. Des clés masquées dans les journaux. Pour le robot de secours, un compte à part avec le rôle le plus faible.</p></details>
+</div></section>
+
+<section id="studio" data-n="Studio"><div class="carte">
+<p class="ou">Projet personnel : « Et si ? », Lab17</p><h2>Une question entre, une vidéo sort</h2>
+<style>.apercu{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;margin:4px 0 12px;background:#0b0e17}.apercu img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}</style>
+<button class="apercu" data-ouvre="d-studio"><img src="img/montage.jpg" alt="Le Studio à l'étape Montage, avec la vidéo terminée à droite" width="1440" height="900"></button>
+<p>Trois applications, un moteur qui note les sujets, dix étapes en partie automatisées. À gauche de l'écran, les commandes. À droite, une vraie vidéo terminée.</p>
+<div class="liens" style="margin-top:12px"><button data-ouvre="d-studio">Ouvrir la visite</button></div>
+</div></section>
+
+<section id="equipe" data-n="Équipe"><div class="carte">
+<p class="ou">Comment ça tourne à quatre</p><h2>L'outil s'adapte aux gens</h2>
+<p>Je suis le seul développeur de l'équipe. Alors j'automatise ce qui se répète et je garde les choix pour les humains : on vote les sujets, chacun mène son épisode de A à Z, un kanban montre où on en est.</p>
+<p class="petit">Je cadre, je tranche, je teste et je fais corriger ; des IA écrivent la majorité du code. Priorité aux outils gratuits.</p>
+<details><summary>La bulle de trop</summary>
+<p>L'appli affichait en permanence « Hub connecté ». Utile pour la technique, pénible pour l'équipe. Je l'ai fait retirer : un message peut mettre quelques minutes de plus, et tout le monde respire.</p></details>
+</div></section>
+
+<section id="piano" data-n="Piano"><div class="carte">
+<p class="ou">Hors écran</p><h2>Jouez, ça marche</h2>
+<p>Touchez le clavier. Sinon je nage, je cuisine, et je regarde des films et des séries.</p>
+</div></section>
+
+<section id="suite" data-n="La suite"><div class="carte">
+<style></style>
+<h2>Une idée en fait pousser d'autres</h2>
+<p>Développer, sécuriser, automatiser, raconter. Si vous avez un « et si », envoyez-le.</p>
+<details><summary>Ma boîte à outils</summary>
+<p><b>Dev</b> : PHP, Java, JavaScript, TypeScript, Python, SQL, PL/SQL, C, C#. Symfony, Spring Boot, Laravel, Zend, Angular, Vue.js, Express, NestJS.</p>
+<p><b>Sécurité</b> : PKI, X.509, TLS, S/MIME, OWASP Top 10, Checkmarx, SonarQube.</p>
+<p><b>Livraison</b> : Docker, WSL, Git, GitLab, GitHub Actions, Redis, Oracle, Playwright, Scrum.</p>
+<p><b>Langues</b> : français et anglais courants, allemand A2, espagnol notions.</p></details>
+<div class="liens"><button id="mail">Copier mon e-mail</button><a href="https://www.linkedin.com/in/nouamane-lachhab-aa274b153">LinkedIn</a><a href="https://github.com/nouamanelachhab">GitHub</a></div>
+<p class="petit">nouamanelachhab@gmail.com</p>
+</div></section>
+</main>
+<style>
+dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:#fff;color:var(--encre);overflow-y:auto;overscroll-behavior:contain}
+.fermer{position:sticky;top:12px;float:right;margin:12px 16px 0 0;z-index:3;background:var(--encre);color:#fff;border:0;border-radius:99px;padding:13px 18px}
+.tete{padding:76px max(20px,calc((100% - 1000px)/2)) 34px}.tete h2{font-size:clamp(38px,11vw,84px);max-width:11em}.tete p{max-width:38em;margin-top:14px;font-size:18px}
+.corps{max-width:1040px;margin:auto;padding:8px 20px 70px}.corps>section{display:block;min-height:0;padding:40px 0 0}.corps section:last-of-type{min-height:0}
+.corps h3{font:400 clamp(24px,6.4vw,38px)/1.05 var(--d);margin-bottom:12px;text-wrap:balance}.corps h4{margin:14px 0 4px}.corps p,.corps li{max-width:42em}.corps ul{padding-left:20px}
+</style>
+<dialog id="d-studio" aria-label="Le studio en détail">
+<button class="fermer">Retour au circuit</button>
+<div class="tete" style="background:#f59dc2"><h2>Une question entre, une vidéo sort</h2><p>« Et si ? » fabrique des vidéos courtes à quatre, avec des outils gratuits. Le montrer en une image ne suffit pas : voici ce qu'il y a derrière. Pas toute la recette, elle reste à l'atelier.</p></div>
+<div class="corps">
+<section><h3>La visite</h3>
+<style>#v-onglets{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#v-onglets button{flex:none}.vue{display:grid;gap:18px}.vue figure{background:#eceaf5;border-radius:16px;padding:12px;display:grid;place-items:center}.vue img{max-width:100%;height:auto;max-height:460px;border-radius:8px}.vue figcaption{font-size:14px;color:var(--gris);margin-top:8px;text-align:center}.qui h4{font-size:14px;margin-top:0}.qui>div{border-left:6px solid;padding:2px 0 2px 14px;margin-bottom:16px}@media(min-width:800px){.vue{grid-template-columns:1.6fr 1fr;align-items:center}}</style>
+<div class="choix" id="v-onglets"></div>
+<div class="vue"><figure><img id="v-img" alt="" src="img/vote.jpg"><figcaption id="v-leg"></figcaption></figure>
+<div class="qui" aria-live="polite"><div style="border-color:#3277d6"><h4>La machine</h4><p id="v-machine"></p></div><div style="border-color:var(--bille)"><h4>L'humain</h4><p id="v-humain"></p></div><div class="liens" style="border:0;padding:0"><button id="v-suite"></button></div></div></div>
+<p class="petit">Captures réelles, floutées là où elles montrent notre méthode. Pour le Hub : données d'exemple et prénoms fictifs.</p></section>
+
+<section><h3>Le moteur qui choisit les sujets</h3>
+<style>.note{display:grid;gap:20px;background:#fff3cf;border-radius:20px;padding:20px}.note label{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-bottom:14px;font-weight:600;font-size:15px}.note input{grid-column:1/-1;width:100%;height:32px;accent-color:var(--encre)}#n-dec{font:400 34px/1.1 var(--d)}.note .gros{display:flex;gap:26px;margin:12px 0}.gros b{display:block;font:400 44px/1 var(--d)}@media(min-width:800px){.note{grid-template-columns:1.3fr 1fr;align-items:center}}</style>
+<p style="margin-bottom:16px">Une vidéo qui fait des vues ne prouve rien. Il faut savoir si c'est un hasard, si d'autres l'ont réussi, et s'il reste de la place. Réglez un sujet pour voir l'idée.</p>
+<div class="note"><div>
+<label for="n-m">Succès inhabituel<output id="n-mv"></output><input id="n-m" type="range" min="0" max="10" step="1" value="7"></label>
+<label for="n-n">Répété par plusieurs créateurs<output id="n-nv"></output><input id="n-n" type="range" min="0" max="10" step="1" value="8"></label>
+<label for="n-d">Curiosité du public<output id="n-dv"></output><input id="n-d" type="range" min="0" max="10" step="1" value="6"></label>
+<label for="n-s">Place encore libre<output id="n-sv"></output><input id="n-s" type="range" min="0" max="10" step="1" value="7"></label>
+</div>
+<div aria-live="polite"><p id="n-dec"></p><div class="gros"><p><b id="n-p"></b>sur 100</p></div><p id="n-pq"></p></div></div>
+<p class="petit">Version simplifiée pour la démonstration. La vraie notation reste dans l'atelier.</p></section>
+
+<section><h3>Ce qui tourne derrière</h3>
+<style>.archi{display:grid;gap:10px}.archi div{border-radius:14px;padding:14px 16px}.archi b{display:block}.archi .c{background:var(--encre);color:#fff}.archi small{font-size:14px}@media(min-width:800px){.archi{grid-template-columns:repeat(3,1fr)}.archi .c{grid-column:1/-1}}</style>
+<div class="archi">
+<div style="background:#d3e7ff"><b>Hub web</b><small>Idées, votes, épisodes, publication. React, TypeScript.</small></div>
+<div style="background:#d3e7ff"><b>Appli Android</b><small>Vote et publication depuis le téléphone. Kotlin, Compose.</small></div>
+<div style="background:#d3e7ff"><b>Studio Windows</b><small>Fabrication d'un épisode. Python, FastAPI, React.</small></div>
+<div class="c"><b>Une base partagée, un contrat commun</b><small>Firestore, avec des règles d'accès testées. Les données suivent des schémas versionnés : une modification incompatible est refusée automatiquement.</small></div>
+<div style="background:#cdf0dc"><b>Moteur de sujets</b><small>Statistiques et IA, un calcul par jour.</small></div>
+<div style="background:#cdf0dc"><b>Montage</b><small>Voix de synthèse et ffmpeg, en local.</small></div>
+<div style="background:#cdf0dc"><b>Extension Chrome</b><small>Prépare les scènes à animer, sans jamais lancer à la place de l'humain.</small></div></div></section>
+
+<section><h3>L'extension qui sait s'arrêter</h3>
+<p>Une partie du travail se fait sur un site externe, scène par scène. Mon extension Chrome supprime les gestes répétitifs, vérifie que chaque étape a bien abouti et se met en pause quand on veut.</p>
+<p style="margin-top:10px"><b>Sa limite est un choix :</b> elle ne lance jamais à la place de l'humain et ne contourne aucune protection du site. Automatiser ne donne pas tous les droits.</p></section>
+
+<section><h3>Quatre problèmes qui m'ont résisté</h3>
+<details><summary>Deux PC ouvrent le même épisode</summary><p>L'un écrase le travail de l'autre. La solution : une réservation temporaire, vérifiée par la base elle-même. Même un admin ne peut pas passer en force. En contrepartie, après une panne, il faut attendre l'expiration ou cliquer sur « Reprendre ici ».</p></details>
+<details><summary>L'IA invente une question</summary><p>Une vidéo montrait un animal qui mange des grizzlys. L'IA en a tiré « Quels sont les animaux les plus grands de leur espèce ? ». Bien écrit, et inventé. Depuis, chaque question est comparée à ses sources et refusée si elle s'en éloigne trop. <b>Une consigne ne remplace pas un contrôle.</b></p></details>
+<details><summary>Le montage est trop long</summary><p>546 secondes pour un épisode. J'ai réorganisé le travail pour en faire une partie à l'avance : 246 secondes, et 120 après une petite correction.</p></details>
+<details><summary>Deux applications évoluent séparément</summary><p>Un champ renommé d'un côté, et l'autre casse. Un contrat de données versionné, avec empreinte, bloque désormais ce genre de changement avant la mise en ligne.</p></details></section>
+
+<section><h3>Mon rôle, honnêtement</h3>
+<p>J'ai cadré le besoin, tranché, testé et fait corriger. Des IA ont écrit la majorité du code. C'est justement ce que ce projet m'a appris : diriger des IA demande des règles, des contrôles et des refus. Près de 1 000 tests automatiques m'aident à ne pas les croire sur parole.</p></section>
+</div></dialog>
+
+<dialog id="d-missions" aria-label="Mes missions en détail">
+<button class="fermer">Retour au circuit</button>
+<div class="tete" style="background:#ff8d4d"><h2>Six applications, 44 mois</h2><p>Chez Sofrecom, pour la DSI d'Orange France, j'ai changé six fois de métier sans changer d'exigence : antivirus, mails chiffrés, gouvernance, réseaux, infocentre, gestion de crise.</p></div>
+<div class="corps">
+<section><style>.frise{display:flex;gap:3px;overflow-x:auto;margin:14px 0 10px}.frise a{min-width:104px;padding:14px 10px;background:#ffe3d1;text-decoration:none;font-weight:700;font-size:14px;color:var(--encre)}.frise a:first-child{border-radius:12px 0 0 12px}.frise a:last-child{border-radius:0 12px 12px 0}.frise .sec{background:var(--encre);color:#fff}.corps article{padding:30px 0;border-top:2px solid var(--trait)}.res{display:flex;flex-wrap:wrap;gap:12px 34px;margin:18px 0 14px}.res p{max-width:15em}.res b{display:block;font:400 34px/1.1 var(--d);color:#c43d00}.stack{font-weight:600;font-size:15px}</style>
+<h3>La sécurité était déjà là</h3><p>Mes trois premières missions, en bleu nuit, touchaient à la sécurité : détecter, chiffrer, corriger. Le master en cyberdéfense prolonge ce fil.</p>
+<nav class="frise" aria-label="Missions"><a href="#m-vital" class="sec" style="flex:7">API Vital</a><a href="#m-mail" class="sec" style="flex:5">API Mail Chiffré</a><a href="#m-click" class="sec" style="flex:8">Click'n Run</a><a href="#m-smart" class="" style="flex:10">SMARTCOM</a><a href="#m-diana" class="" style="flex:7">DIANA</a><a href="#m-prescri" class="" style="flex:7">PRESCRI</a></nav>
+<p class="petit">Sur l'ensemble : Docker, WSL, pipelines CI/CD, Scrum. Largeur proportionnelle à la durée.</p></section>
+<section><article id="m-vital"><p class="ou">01/2023 - 07/2023, 7 mois</p><h3>API Vital</h3><p>Des fichiers arrivent dans le système d'information. Un seul antivirus ne suffit pas, et analyser dix fois le même fichier coûte cher.</p><h4>Ce que j'ai fait</h4><ul><li>Une API REST qui interroge plusieurs moteurs de détection en parallèle.</li><li>Un cache Redis indexé sur l'empreinte du fichier : déjà vu, déjà jugé.</li></ul>
+<div class="res"><p><b>~60 %</b>d'appels aux moteurs évités</p><p><b>÷ 4</b>sur le temps de réponse</p></div><p class="stack">Node.js, Express.js, API REST, Redis</p></article><article id="m-mail"><p class="ou">08/2023 - 12/2023, 5 mois</p><h3>API Mail Chiffré</h3><p>Des mails qui doivent rester confidentiels, et dont on doit pouvoir prouver l'expéditeur.</p><h4>Ce que j'ai fait</h4><ul><li>Le chiffrement et la signature électronique des messages (S/MIME).</li><li>L'intégration à une infrastructure à clés publiques (PKI).</li></ul>
+<div class="res"><p><b>0</b>vulnérabilité critique ou bloquante à la livraison</p><p><b>2</b>outils d'analyse passés : Checkmarx et SonarQube</p></div><p class="stack">Java 21, Spring Boot, S/MIME, PKI</p></article><article id="m-click"><p class="ou">01/2024 - 08/2024, 8 mois</p><h3>Click'n Run</h3><p>Un outil de pilotage et de gouvernance de projets, en production, avec l'âge de son code.</p><h4>Ce que j'ai fait</h4><ul><li>L'harmonisation et l'automatisation des processus de pilotage, en maintenance applicative.</li><li>La correction des failles et de la dette technique relevées par l'analyse de code.</li></ul>
+<div class="res"><p><b>40+</b>vulnérabilités et dettes techniques corrigées</p><p><b>~30 %</b>d'anomalies en moins dans le backlog</p></div><p class="stack">PHP 5.6, Zend, framework interne Orange, Checkmarx, SonarQube</p></article><article id="m-smart"><p class="ou">09/2024 - 06/2025, 10 mois</p><h3>SMARTCOM</h3><p>Les équipes d'exploitation surveillent les réseaux fixes et mobiles. L'information est dispersée, et une partie est ressaisie à la main.</p><h4>Ce que j'ai fait</h4><ul><li>Des fonctionnalités de supervision pour ces équipes.</li><li>L'intégration des API Orange et des modules cartographiques (OpenLayers).</li></ul>
+<div class="res"><p><b>10+</b>API Orange intégrées</p><p><b>~5 h</b>de saisie manuelle évitées chaque semaine</p></div><p class="stack">PHP 8, Symfony, framework interne Orange, OpenLayers, Playwright</p></article><article id="m-diana"><p class="ou">07/2025 - 01/2026, 7 mois</p><h3>DIANA</h3><p>L'infocentre du réseau de transport télécom : tout le parc au même endroit, consultable et exportable.</p><h4>Ce que j'ai fait</h4><ul><li>Le développement de l'infocentre de suivi des ressources réseau.</li><li>Des exports Excel très volumineux, et une vraie remontée de la couverture de tests.</li></ul>
+<div class="res"><p><b>40 000+</b>équipements agrégés</p><p><b>20 → 60 %</b>de couverture de tests, environ. 100 000 lignes exportées en moins de 30 s</p></div><p class="stack">PHP 8, Symfony, framework interne Orange, tests automatisés</p></article><article id="m-prescri"><p class="ou">02/2026 - 08/2026, 7 mois</p><h3>PRESCRI</h3><p>Une tempête ou un délestage électrique arrive. Les cellules d'astreinte ont besoin d'une seule vue, à jour.</p><h4>Ce que j'ai fait</h4><ul><li>Le développement et la maintenance de l'application de gestion de crise.</li><li>Le branchement de 5 flux temps réel : Météo France, RTE et trois flux internes.</li><li>L'optimisation des traitements Oracle PL/SQL.</li></ul>
+<div class="res"><p><b>5</b>flux externes temps réel</p><p><b>-65 %</b>sur le temps des traitements Oracle</p></div><p class="stack">PHP 8, Symfony, framework interne Orange, Oracle PL/SQL</p></article>
+<article><p class="ou">01/2022 - 01/2023, CGI</p><h3>Consultant IT</h3><p>Des référentiels internes qui divergent et un inventaire de plusieurs milliers d'équipements à fiabiliser.</p><h4>Ce que j'ai fait</h4><ul><li>Des programmes PHP qui synchronisent les données chaque jour.</li><li>La détection et la correction des doublons et des incohérences de l'inventaire.</li></ul></article></section>
+</div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="textes.js"></script>
+<script src="visite.js"></script>
+<script src="monde.js"></script>
+</body>
+</html>
