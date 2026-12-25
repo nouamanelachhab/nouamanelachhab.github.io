@@ -69,14 +69,38 @@ h1 button[aria-pressed=true]{font-stretch:118%;font-weight:900;border-color:tran
 </div></div></section>
 
 <section id="lab17"><div class="l">
-<style>.lab{display:grid;gap:30px 60px}.lab figure{margin:0}.lab img{display:block;width:100%;height:auto;border:2px solid var(--encre)}.lab figcaption{font-size:15px;color:var(--gris);margin-top:8px}.lab p+p,.lab ul+p{margin-top:18px}.lab ul{list-style:none;padding:0;margin-top:24px;border-top:2px solid}.lab li{display:grid;grid-template-columns:128px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--trait)}.lab li b{font-stretch:85%}@media(min-width:860px){.lab{grid-template-columns:1fr 1.25fr;align-items:start}}</style>
+<style>.lab{display:grid;gap:30px 60px;margin-top:clamp(40px,6vw,80px)}.lab figure{margin:0}.lab img{display:block;width:100%;height:auto;border:2px solid var(--encre)}.lab figcaption{font-size:15px;color:var(--gris);margin-top:8px}@media(min-width:860px){.lab{grid-template-columns:1fr 1.25fr;align-items:start}}
+.trajet{background:var(--c);color:var(--sur);transition:background .45s,color .45s;margin-top:clamp(30px,5vw,56px);padding:clamp(20px,3.4vw,44px)}
+.trajet .haut{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;margin-bottom:22px}.trajet h3{font-size:clamp(23px,3.4vw,38px);font-stretch:90%}
+.trajet .joue{border:2px solid;font-weight:700;padding:9px 18px;min-height:44px}.trajet .joue:hover,.trajet .pas button:hover{background:var(--sur);color:var(--c)}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.zones button{text-align:left;font-weight:500;padding:9px 0;min-height:44px;border-top:3px solid;opacity:.72}.zones button[aria-pressed=true]{font-weight:900;opacity:1;border-top-width:9px;padding-top:3px}
+.rail{position:relative;height:56px;margin:8px 0 6px}.rail i{position:absolute;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:currentColor}.rail i.fait{width:12px;height:12px;margin:-6px}@media(min-width:860px){.rail i.fait{width:16px;height:16px;margin:-8px}}
+.rail::before{content:"";position:absolute;left:18px;right:18px;top:50%;height:2px;margin-top:-1px;background:currentColor}
+.rail input{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;cursor:grab;touch-action:pan-y}.rail input:active{cursor:grabbing}
+.rail input::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;border-radius:50%;background:var(--sur);border:7px solid var(--c);box-shadow:0 0 0 3px var(--sur)}.rail input::-moz-range-thumb{box-sizing:border-box;width:36px;height:36px;border-radius:50%;background:var(--sur);border:7px solid var(--c);box-shadow:0 0 0 3px var(--sur)}
+.arret{display:grid;gap:18px 48px;margin-top:16px;align-items:start}.arret .ou{font-weight:600;font-size:16px;margin-bottom:6px}.arret .mot{font-weight:900;font-size:clamp(58px,15.5vw,176px);line-height:.88;letter-spacing:-.03em;font-stretch:72%;white-space:nowrap}
+.arret .mot.neuf{animation:ouvre .5s cubic-bezier(.2,.8,.2,1)}@keyframes ouvre{from{font-stretch:62%;opacity:.2}}
+.arret .dit{font-size:clamp(19px,2vw,23px);line-height:1.4;font-weight:500}.arret dl{margin:14px 0 0}.arret dl div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:9px 0;border-top:1px solid}.arret dt{font-weight:800}.arret dd{margin:0}
+.arret .txt{min-height:326px}.trajet .pas{display:flex;gap:10px;margin-top:18px}.trajet .pas button{border:2px solid;min-height:48px;padding:8px 20px;font-weight:700}
+@media(min-width:860px){.zones{grid-template-columns:5fr 3fr 8fr 2.6fr}.arret{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.arret .mot{font-size:clamp(88px,10.2vw,136px)}.arret .txt{min-height:236px}}
+.pieces{margin-top:26px;border-bottom:2px solid}.pieces details{border-top:2px solid}.pieces summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;font-weight:800;font-stretch:90%;font-size:clamp(20px,2.6vw,28px);line-height:1.1}.pieces summary::-webkit-details-marker{display:none}.pieces summary::after{content:"+";font-weight:400;font-size:32px;line-height:1;transition:transform .25s}.pieces [open] summary::after{transform:rotate(45deg)}
+.pieces ul{list-style:none;padding:0 0 20px;display:grid;gap:0 48px}.pieces li{padding:9px 0;border-top:1px solid var(--trait)}.pieces li b{display:block}@media(min-width:860px){.pieces ul{grid-template-columns:repeat(3,1fr)}}</style>
 <h2>Lab17, mon laboratoire</h2>
-<div class="lab"><div>
-<p style="font-size:19px">Mon grand projet personnel : créer des chaînes de vidéos, et surtout les outils qui permettent à une petite équipe de les produire.</p>
-<p>« Et si ? » est la première chaîne. Nous sommes quatre, avec des outils gratuits. L'automatisation prend les gestes répétitifs, l'équipe garde les choix.</p>
-<ul><li><b>Studio</b><span>Application Windows qui assemble voix, sous-titres et musique. Montage passé de 9 à 4 minutes.</span></li><li><b>Hub</b><span>Site et appli Android : idées, votes, suivi, publication.</span></li><li><b>Extension</b><span>Prépare les scènes, sans jamais lancer à la place de l'humain.</span></li><li><b>Sécurité</b><span>Accès par rôles, 110 tests sur les droits, mises à jour vérifiées.</span></li></ul>
-<p>Je cadre, je tranche, je teste et je fais corriger. Des IA écrivent la majorité du code : mon travail est de les diriger et de ne pas les croire sur parole.</p>
-</div><figure><img src="img/studio.jpg" width="1440" height="900" loading="lazy" alt="Le Studio à l'étape Montage, avec une vidéo terminée à droite"><figcaption>Le Studio, avec un épisode terminé. Une partie est floutée : c'est notre méthode.</figcaption></figure></div>
+<p style="font-size:19px">Mon grand projet personnel : créer des chaînes de vidéos, et surtout le système qui permet à une petite équipe de les produire. « Et si ? » est la première chaîne. Nous sommes quatre, avec 0 € de serveur.</p>
+<div class="trajet" role="group" aria-label="Le trajet d'un sujet, étape par étape">
+<div class="haut"><h3>Suivez un sujet, de la nuit à la publication</h3><button class="joue" id="joue">Lancer le trajet</button></div>
+<div class="zones" id="zones"></div>
+<div class="rail" id="rail"><input type="range" id="curseur" min="0" max="17" step="1" value="0" aria-label="Étape du trajet"></div>
+<div class="arret"><div><p class="ou" id="ou"></p><p class="mot" id="mot"></p></div><div class="txt"><p class="dit" id="dit"></p><dl id="qui"></dl></div></div>
+<div class="pas"><button id="prec">Précédent</button><button id="suiv">Suivant</button></div>
+</div>
+<div class="pieces">
+<details><summary>Dans le Hub, l'espace de l'équipe</summary><ul><li><b>Opportunités</b>et sélection du jour</li><li><b>Boîte à idées</b>et « Mon espace » privé</li><li><b>Tous les sujets</b>avec recherche</li><li><b>Épisodes</b>qui fait quoi, où ça en est</li><li><b>Publication</b>textes, vidéos, liens</li><li><b>Notifications</b>et sonneries</li><li><b>Retours</b>pour signaler un problème</li><li><b>Équipe</b>membres, rôles, avatars</li></ul></details>
+<details><summary>Dans l'appli Android, le Hub dans la poche</summary><ul><li><b>Idées</b>écrites, dictées ou partagées</li><li><b>Vote du jour</b>en glissant les cartes</li><li><b>Publier</b>ouvre TikTok, Instagram, YouTube ou Facebook</li><li><b>Notifier</b>toute l'équipe, à l'heure choisie</li><li><b>Mises à jour</b>proposées par l'appli</li></ul></details>
+<details><summary>Ce qui fait tenir le tout</summary><ul><li><b>Données communes</b>Firebase relie le Hub, l'appli, le Studio et le moteur. Un format commun évite qu'ils se contredisent.</li><li><b>Accès</b>Connexion Google, sur invitation. Trois rôles : créateur, publieur, admin. 110 tests sur les droits.</li><li><b>Un seul PC à la fois</b>Un épisode ouvert ailleurs est protégé. Personne n'écrase le travail d'un autre.</li><li><b>Mises à jour</b>Tests automatiques, puis publication du site, de l'appli et du Studio.</li><li><b>0 € de serveur</b>Formules gratuites, et les calculs lourds se font sur nos PC.</li><li><b>Secours</b>Le moteur tourne à 00:05 sur un PC. S'il est éteint, GitHub prend le relais.</li></ul></details>
+</div>
+<div class="lab"><div><p style="font-size:19px">Je cadre, je tranche, je teste et je fais corriger. Des IA écrivent la majorité du code : mon travail est de les diriger et de ne pas les croire sur parole.</p></div>
+<figure><img src="img/studio.jpg" width="1440" height="900" loading="lazy" alt="Le Studio à l'étape Montage, avec une vidéo terminée à droite"><figcaption>Le Studio, avec un épisode terminé. Une partie de l'écran est floutée.</figcaption></figure></div>
 </div></section>
 
 <section id="contact" class="une" style="padding:clamp(56px,9vw,120px) 0"><div class="l">
@@ -135,6 +159,36 @@ new IntersectionObserver(o=>{const v=o[o.length-1].isIntersecting;if(v&&!boucle&
 // les vues s'ajoutent en s'éloignant du centre ; la tête ne va que jusqu'où elles sont chargées
 const cote=async s=>{for(let k=1;k<=C;k++){const i=C+s*k;try{vues[i]=await lire1(`img/vue-${String(i).padStart(2,'0')}.webp`,true)}catch(e){return}s<0?bas=i:haut=i}};
 await Promise.all([cote(-1),cote(1)]);moi.dataset.pret=1})();
+// trajet d'un sujet : [zone, étape, ce qui se passe, la machine, l'équipe]
+const Z=["Moteur d'opportunités","Hub et appli","Studio","Publication"],OU=["chaque nuit","site web et Android","PC Windows","Drive puis réseaux"],E=[
+[0,"Collecter","Ce que les gens regardent et cherchent, sur YouTube, Wikipédia et Google Trends.","Relève les vidéos, les vues et les chaînes suivies.",""],
+[0,"Trier","Une vidéo qui marche n'est pas encore un sujet. Il faut trouver la question derrière.","Gemini en tire des questions.",""],
+[0,"Vérifier","Les idées de l'équipe sont vérifiées, elles aussi.","Vérifie 15 de nos idées par jour.",""],
+[0,"Noter","Deux notes séparées : un sujet peut être prometteur sans être sûr.","Calcule le potentiel et la confiance.",""],
+[0,"Classer","Au réveil, la liste est prête dans le Hub.","Garde les 100 meilleurs sujets.",""],
+[1,"Proposer","Une idée arrive n'importe quand, surtout loin du PC.","Envoie l'idée au moteur.","L'écrit, la dicte ou la partage."],
+[1,"Voter","La sélection du jour se vote en glissant des cartes.","Trie les sujets selon les votes.","Vote."],
+[1,"Prendre","Un membre s'engage. Les autres voient qui fait quoi.","Retire le sujet de la liste.","Prend le sujet."],
+[2,"Préparer","Le Studio s'ouvre sur le sujet pris dans le Hub.","","Choisit le décor et le personnage."],
+[2,"Écrire","Le script naît dans ChatGPT, avec notre prompt maître.","Contrôle le titre, les narrations et la durée.","Lance, relit et corrige."],
+[2,"Illustrer","Dix scènes, dessinées avec Gemini.","Range et numérote les images.","Garde ou retire chaque image."],
+[2,"Animer","Chaque image reçoit la description de son mouvement.","Prépare les prompts.","Les relit."],
+[2,"Filmer","Les clips sont créés dans Google Flow, scène par scène.","Notre extension Chrome remplit Flow et range les clips.","Lance elle-même chaque clip."],
+[2,"Monter","Voix, sous-titres, sons et musique. Le montage est passé de 9 à 4 minutes.","Assemble la vidéo sur le PC.","Choisit la voix, regarde et corrige."],
+[2,"Titrer","Un titre et des hashtags pour chaque réseau.","ChatGPT et Gemini proposent, comparés aux recherches YouTube.","Choisit ou réécrit."],
+[2,"Livrer","La vidéo rejoint le Drive de l'équipe.","Envoie, et reprend après une coupure.","Un clic."],
+[3,"Publier","TikTok, Instagram, YouTube et Facebook.","Prépare la vidéo et les textes.","Publie, puis colle le lien dans le Hub."],
+[3,"Apprendre","Le bilan du dimanche : ce qui marche donne les idées suivantes. Et le trajet recommence.","",""]];
+let etape=0,minuteur=0;const rail=$('rail'),curseur=$('curseur');
+E.forEach((e,i)=>{const p=document.createElement('i');p.style.left=`calc(18px + (100% - 36px)*${i/17})`;rail.insertBefore(p,curseur)});
+Z.forEach((z,k)=>{const b=document.createElement('button');b.textContent=z;b.onclick=()=>{arrete();va(E.findIndex(e=>e[0]===k))};$('zones').appendChild(b)});
+function va(i,anim=true){etape=(i+18)%18;const e=E[etape];curseur.value=etape;curseur.setAttribute('aria-valuetext',`${etape+1} sur 18, ${e[1]}`);
+$('ou').textContent=`Étape ${etape+1} sur 18, ${OU[e[0]]}`;const m=$('mot');m.textContent=e[1];m.classList.remove('neuf');if(anim){void m.offsetWidth;m.classList.add('neuf')}
+$('dit').textContent=e[2];$('qui').innerHTML=[['La machine',e[3]],["L'équipe",e[4]]].filter(q=>q[1]).map(q=>`<div><dt>${q[0]}</dt><dd>${q[1]}</dd></div>`).join('');
+[...$('zones').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===e[0]));rail.querySelectorAll('i').forEach((p,k)=>p.classList.toggle('fait',k<etape));$('suiv').textContent=etape===17?'Nouveau sujet':'Suivant'}
+function arrete(){clearInterval(minuteur);minuteur=0;$('joue').textContent='Lancer le trajet'}
+$('joue').onclick=()=>{if(minuteur)return arrete();if(etape===17)va(0);$('joue').textContent='Pause';minuteur=setInterval(()=>{va(etape+1);if(etape===17)arrete()},2600)};
+curseur.oninput=()=>{arrete();va(+curseur.value)};$('prec').onclick=()=>{arrete();va(etape-1)};$('suiv').onclick=()=>{arrete();va(etape+1)};va(0,false);
 $('mail').onclick=async()=>{try{await navigator.clipboard.writeText('nouamanelachhab@gmail.com');$('copie').textContent='Adresse copiée.'}catch(e){$('copie').textContent="Copie impossible ici : sélectionnez l'adresse."}};
 </script>
 </body>
