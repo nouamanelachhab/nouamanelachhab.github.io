@@ -24,15 +24,6 @@ h1,h2,h3{font-weight:800;line-height:.95;font-stretch:75%;letter-spacing:-.015em
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<style>
-#corps>canvas{left:-25%;top:-14%;width:150%;height:114%}
-header.une{padding-top:0}.une{position:relative;--ox:0;--oy:0}.halo,.noir{position:absolute;left:0;top:0;width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;pointer-events:none;will-change:transform}
-.halo{z-index:0;background:radial-gradient(circle,rgba(255,246,214,.40) 0,rgba(255,246,214,.16) 15vmax,rgba(0,0,0,0) 32vmax,rgba(0,0,0,.15) 80vmax)}
-.noir{z-index:3;opacity:0;transition:opacity .5s;background:radial-gradient(circle,rgba(6,7,7,0) 0,rgba(6,7,7,.25) 11vmax,rgba(6,7,7,.93) 24vmax,rgba(6,7,7,.97) 40vmax)}.une.nuit .noir{opacity:1}
-.piece{position:relative;overflow:hidden;padding-top:22px}.piece>.l{position:relative;z-index:1}.sous{position:relative;z-index:4}
-h1{text-shadow:calc(var(--ox)*0.8px) calc(var(--oy)*0.8px) 0px rgba(0,0,0,0.1),calc(var(--ox)*1.6px) calc(var(--oy)*1.6px) 0px rgba(0,0,0,0.09),calc(var(--ox)*2.4px) calc(var(--oy)*2.4px) 1px rgba(0,0,0,0.08),calc(var(--ox)*3.2px) calc(var(--oy)*3.2px) 2px rgba(0,0,0,0.07)}
-.inter{position:absolute;z-index:4;right:clamp(18px,4vw,48px);bottom:16px;display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 18px 8px 10px;border-radius:99px;background:var(--encre);color:var(--papier);font-weight:700;font-size:16px}.inter i{width:40px;height:24px;border-radius:99px;background:#ffe9a8;position:relative;transition:background .3s}.inter i::after{content:"";position:absolute;top:3px;left:19px;width:18px;height:18px;border-radius:50%;background:var(--encre);transition:left .3s}.nuit .inter i{background:#59625e}.nuit .inter i::after{left:3px}
-</style>
 </head>
 <body>
 <style>
@@ -46,12 +37,11 @@ h1 button{display:block;font-weight:400;font-stretch:62%;line-height:.94;letter-
 h1 button[aria-pressed=true]{font-stretch:118%;font-weight:900;border-color:transparent}
 .sous{background:var(--encre);color:var(--papier);padding:18px 0}.sous .l{display:flex;flex-wrap:wrap;gap:14px 60px;justify-content:space-between;font-size:18px}.sous b{font-weight:700}
 </style>
-<header class="une"><div class="piece"><div class="halo" id="halo" aria-hidden="true"></div><div class="l">
+<header class="une"><div class="l">
 <nav aria-label="Sections"><a href="#parcours">Parcours</a><a href="#securite">Sécurité</a><a href="#lab17">Lab17</a><a href="#contact">Contact</a></nav>
-<div class="scene"><h1 id="titre">Nouamane <br>Lachhab <button data-v="construit" aria-pressed="true">construit</button> des applications <br>critiques et les <button data-v="securise" aria-pressed="false">sécurise.</button></h1>
+<div class="scene"><h1>Nouamane <br>Lachhab <button data-v="construit" aria-pressed="true">construit</button> des applications <br>critiques et les <button data-v="securise" aria-pressed="false">sécurise.</button></h1>
 <div id="moi" role="img" aria-label="Portrait illustré de Nouamane Lachhab, qui tourne la tête vers le curseur"><div id="corps"><img src="img/vue-15.webp" alt="" width="823" height="680" fetchpriority="high"><canvas width="823" height="680" aria-hidden="true"></canvas><svg viewBox="0 -18.7 1000 826.2" aria-hidden="true"><g class="ferme" fill="#b87955" stroke="#b87955" stroke-width="11" stroke-linejoin="round"><path d="M450.3 368.5L438.9 365.9L425.5 365.9L416.1 367.5L404.2 372.2L395.4 380.4L400.6 383.5L406.8 384.6L419.3 384.6L424.9 383.5L436.3 379.9L446.7 374.7Z"/><path d="M548.1 356.6L552.3 360.2L568.8 364.4L580.2 365.9L589.5 365.4L597.3 363.4L602 360.8L606.1 356.6L599.4 352L593.2 349.4L581.8 347.3L570.9 347.8L563.7 349.4Z"/><path d="M394 382Q424 390 452 369M546 357Q577 372 608 357" fill="none" stroke="#141817" stroke-width="3.4" stroke-linecap="round"/></g></svg></div></div></div>
-</div><div class="noir" id="noir" aria-hidden="true"></div><button class="inter" id="inter" aria-pressed="true"><i aria-hidden="true"></i><span>Lumière</span></button></div>
-<div class="sous"><div class="l"><p id="lecture" aria-live="polite"></p><p><b>Touchez le mot souligné : mon parcours se relit autrement.</b></p></div></div></header>
+</div><div class="sous"><div class="l"><p id="lecture" aria-live="polite"></p><p><b>Touchez le mot souligné : mon parcours se relit autrement.</b></p></div></div></header>
 
 <main>
 <section id="parcours"><div class="l">
@@ -213,74 +203,41 @@ const moi=$('moi'),corps=$('corps'),photo=corps.querySelector('img'),toile=corps
 const C=15,vise=[0,0],suit=[0,0],pos=[0,0],vit=[0,0],hasard=[0,0];let dernier=-1e9,avant=0,clin=2500,errer=2500,boucle=0,dessin=null;
 function regarder(x,y){const q=moi.getBoundingClientRect(),d=Math.max(q.width*.6,innerWidth*.3);vise[0]=Math.tanh((x-q.left-q.width*.48)/d*1.35);vise[1]=Math.tanh((y-q.top-q.height*.4)/(d*.7));dernier=performance.now()}
 addEventListener('pointermove',e=>regarder(e.clientX,e.clientY),{passive:true});addEventListener('pointerdown',e=>regarder(e.clientX,e.clientY),{passive:true});addEventListener('touchmove',e=>regarder(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
-// la lampe : elle suit le curseur, et tourne doucement quand il ne bouge plus
-const une=document.querySelector('.une'),lampe=[innerWidth*.45,60],but=[innerWidth*.45,60],meche=[0,0],mv=[0,0];let nuit=0,ovx=9,ovy=9,qualite=1,lent=0,vues_n=0,prec=0;
-for(const n of['pointermove','pointerdown'])addEventListener(n,e=>{but[0]=e.clientX;but[1]=e.clientY},{passive:true});addEventListener('touchmove',e=>{but[0]=e.touches[0].clientX;but[1]=e.touches[0].clientY},{passive:true});
-$('inter').onclick=()=>{const v=une.classList.toggle('nuit');$('inter').setAttribute('aria-pressed',!v)};
-function eclaire(n,dt){
-// machine lente : on baisse la finesse du portrait plutôt que la fluidité
-const brut=(n-prec)/1000;prec=n;if(brut<.25){lent+=brut;if(++vues_n===30){if(lent/30>.021&&qualite>.45)qualite*=.8;lent=0;vues_n=0}}
-const u=une.getBoundingClientRect(),q=corps.getBoundingClientRect();if(n-dernier>6000){const w=n/2100;but[0]=q.left+q.width*(.5+.62*Math.cos(w));but[1]=q.top+q.height*(.30+.34*Math.sin(w*1.3))}
-const e=1-Math.exp(-dt*9);lampe[0]+=(but[0]-lampe[0])*e;lampe[1]+=(but[1]-lampe[1])*e;nuit+=((une.classList.contains('nuit')?1:0)-nuit)*(1-Math.exp(-dt*6));
-const X=lampe[0]-u.left,Y=lampe[1]-u.top,tr=`translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0)`;$('halo').style.transform=tr;$('noir').style.transform=tr;
-const t=$('titre').getBoundingClientRect(),dx=t.left+t.width/2-lampe[0],dy=t.top+t.height/2-lampe[1],d=Math.hypot(dx,dy)||1,f=Math.min(2.6,.8+d/260),sx=Math.round(dx/d*f*20)/20,sy=Math.round(dy/d*f*20)/20;if(sx!==ovx||sy!==ovy){une.style.setProperty('--ox',ovx=sx);une.style.setProperty('--oy',ovy=sy)}
-// inertie des cheveux : ils traînent derrière la tête, puis reviennent
-for(const i of[0,1]){const c=-vit[i]*(i?5:9);mv[i]+=((c-meche[i])*120-mv[i]*9)*dt;meche[i]+=mv[i]*dt;meche[i]=Math.max(-16,Math.min(16,meche[i]))}
-return[(lampe[0]-q.left)/q.width*823,(lampe[1]-q.top)/q.height*680]}
-function pas(dt,b){for(let s=0;s<4;s++){const h=dt/4;for(const i of[0,1]){suit[i]+=(b[i]-suit[i])*(1-Math.exp(-h*30));vit[i]+=((suit[i]-pos[i])*190-vit[i]*24)*h;pos[i]+=vit[i]*h}}}
+// position de chaque vue sur le trajet de la tête, mesurée : la vitesse reste régulière
+const ARC=[-1,-0.9696,-0.899,-0.8214,-0.769,-0.6926,-0.6278,-0.5556,-0.4675,-0.4032,-0.3232,-0.2572,-0.1866,-0.1101,-0.0517,0,0.0469,0.1111,0.196,0.2613,0.3299,0.4102,0.4693,0.5382,0.5761,0.6414,0.7438,0.8026,0.854,0.9303,1];function versVue(x){x=Math.max(-1,Math.min(1,x));let i=0;while(i<29&&ARC[i+1]<x)i++;return i+(x-ARC[i])/(ARC[i+1]-ARC[i])}
+function pas(dt,b){for(let s=0;s<4;s++){const h=dt/4;for(const i of[0,1]){suit[i]+=(b[i]-suit[i])*(1-Math.exp(-h*18));vit[i]+=((suit[i]-pos[i])*150-vit[i]*24.5)*h;pos[i]+=vit[i]*h}}}
 function anime(n){const dt=Math.min(.05,(n-avant)/1000||.016);avant=n;let b=vise;
 if(n-dernier>6000){if(n>errer){errer=n+2200+Math.random()*3000;hasard[0]=Math.random()<.45?0:Math.random()*1.2-.6;hasard[1]=Math.random()*.6-.3}b=hasard}
-pas(dt,b);const lu=eclaire(n,dt),v=dessin(C+pos[0]*C*1.02,lu,n);
+pas(dt,b);const v=dessin(versVue(pos[0]*1.02));
 corps.style.transform=`translate3d(${(pos[0]*.5).toFixed(3)}%,${(pos[1]*1.3).toFixed(3)}%,0) rotate(${(pos[0]*.7).toFixed(3)}deg)`;
-if(n>clin+130)clin=n+2600+Math.random()*3400;ferme.style.opacity=n>clin&&nuit<.05&&Math.abs(v-C)<.12?1:0;
+if(n>clin+130)clin=n+2600+Math.random()*3400;ferme.style.opacity=n>clin&&Math.abs(v-C)<.12?1:0;
 boucle=requestAnimationFrame(anime)}
 (async()=>{if(calme)return;const g=toile.getContext('webgl',{antialias:false,preserveDrawingBuffer:false});if(!g)return;
-const VS='attribute vec2 p;varying vec2 t;void main(){t=vec2((p.x*.5+.5)*1.5-.25,(.5-p.y*.5)*1.14-.14);gl_Position=vec4(p,0.,1.);}';
-const FS=`precision highp float;varying vec2 t;uniform sampler2D a,b,f,g;uniform float j,k,temps,nuit;uniform vec3 lum;uniform vec2 meche;uniform vec3 teinte;
+const VS='attribute vec2 p;varying vec2 t;void main(){t=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;varying vec2 t;uniform sampler2D a,b,f,g;uniform float j,k,tour;
 const vec2 T=vec2(823.,680.);vec2 F,G;
-float lit(vec2 p,float q){float n=j*4.+q,c=mod(n,12.),l=floor(n/12.);vec2 u=clamp(p,vec2(.5/138.,.5/114.),vec2(137.5/138.,113.5/114.));return(texture2D(f,(vec2(c,l)+u)/vec2(12.,10.)).r*255.-128.)/127.*40.;}
-vec4 img(vec2 p){float ok=step(0.,p.x)*step(p.x,1.)*step(0.,p.y);p.y=min(p.y,.998);return ok*mix(texture2D(a,p-k*F),texture2D(b,p-(1.-k)*G),clamp((k-.2)/.6,0.,1.));}
+float lit(float q){float n=j*4.+q,c=mod(n,12.),l=floor(n/12.);vec2 u=clamp(t,vec2(.5/138.,.5/114.),vec2(137.5/138.,113.5/114.));return(texture2D(f,(vec2(c,l)+u)/vec2(12.,10.)).r*255.-128.)/127.*40.;}
 vec3 tuile(float n,float o,vec2 p){vec2 u=clamp(p,vec2(.6/138.,.6/114.),vec2(137.4/138.,113.4/114.));return texture2D(g,(vec2(mod(n,6.),floor(n/6.)+o)+u)/vec2(6.,12.)).rgb;}
-vec3 geo(vec2 p,float o){float ok=step(0.,p.x)*step(p.x,1.)*step(0.,p.y);return mix(vec3(.502,.502,0.),mix(tuile(j,o,p-k*F),tuile(min(j+1.,30.),o,p-(1.-k)*G),k),ok);}
-float bande(float x,float s,float d){return smoothstep(s-d,s+d,x);}
-void main(){vec2 p=t;
-// les boucles bougent : inertie de la tête et léger souffle
-float haut=smoothstep(.40,.05,p.y);vec2 px=p*T;
-vec2 v=meche*haut*haut+vec2(sin(px.y*.045+temps*1.7)+.6*sin(px.x*.06-temps*2.3),.7*sin(px.x*.05+temps*1.9))*1.5*haut;p-=v/T;px=p*T;
-F=vec2(lit(p,0.),lit(p,1.))/T;G=vec2(lit(p,2.),lit(p,3.))/T;
-vec4 c=img(p);vec2 ve=lum.xy-px;float dd=length(ve);vec2 di=ve/max(dd,1.);
-float mur=0.;if(c.a<.99){vec2 e=-di*min(64.,18.+dd*.16);for(int i=0;i<8;i++){float s=float(i)-3.5;mur+=img(p+(-e*(1.+.045*s)+vec2(-di.y,di.x)*s*1.6)/T).a;}mur*=.125*.30*(1.-nuit*.5);}
-if(c.a<.004){gl_FragColor=vec4(0.,0.,0.,mur);return;}
-vec3 q=geo(p,0.);float h=q.b*255.,m=geo(p,6.).r;vec3 N;N.xy=(q.rg*255.-128.)/127.;N.z=sqrt(max(.04,1.-dot(N.xy,N.xy)));
-vec2 ver=lum.xy-px;float d2=length(ver);vec3 L=normalize(vec3(ver,lum.z-h));vec2 dir=ver/max(d2,1.);
-// ombre portée : on remonte vers la lampe et on regarde si du relief la cache
-float pente=clamp((lum.z-h)/max(d2,1.),.22,1.6),occ=0.;for(int i=1;i<=10;i++){float s=float(i)*9.5;if(s>d2)break;float hq=geo((px+dir*s)/T,0.).b*255.;occ=max(occ,smoothstep(1.,13.,hq-h-s*pente)*(1.-float(i)/12.5));}
-float dif=dot(N,L);float x=dif*(1.-.62*occ);
-// ombres en aplats, comme le dessin, avec un bord doux
-float b1=bande(x,.14,.05),b2=bande(x,.34,.05),b3=bande(x,.55,.06),b4=bande(x,.80,.06);
-vec3 o=c.a>.003?c.rgb/c.a:vec3(0.);float l=dot(o,vec3(.3,.59,.11)),clair=smoothstep(.22,.5,l);
-vec3 ton=vec3(.66,.54,.53);ton=mix(ton,vec3(.79,.69,.67),b1);ton=mix(ton,vec3(.91,.86,.84),b2);ton=mix(ton,vec3(1.),b3);ton=mix(ton,vec3(1.08,1.06,1.02),b4);
-vec3 r=o*mix(vec3(1.),ton,clair);
-r+=(1.-clair)*(1.-m)*teinte*(.035*b2+.05*b3+.05*b4);
-// cheveux : les mèches claires s'allument du côté de la lampe, et un reflet glisse sur les boucles
-float eclat=.30+.35*b1+.45*b2+.5*b3;r=mix(r,o*mix(1.,eclat,smoothstep(.12,.4,l)),m);
-vec2 z=px-vec2(415.,300.);float an=atan(z.y,z.x),ra=length(z),st=sin(an*38.+sin(ra*.055+an*5.)*2.6)*.5+.5;
-vec3 H=normalize(L+vec3(0.,0.,1.));float sp=pow(max(dot(N,H),0.),14.);
-r+=m*teinte*(sp*(.10+.55*smoothstep(.55,.95,st))+.10*b3*smoothstep(.6,.95,st));
-// liseré de lumière sur le contour, tourné vers la lampe
-float li=c.a*(1.-img(p+dir*6./T).a);r+=teinte*li*(.55+.35*m)*smoothstep(900.,120.,d2);
-// lampe seule quand la page est éteinte
-r*=mix(1.,(.10+1.15*exp(-d2*d2/90000.))*(.35+.65*b1),nuit);
-gl_FragColor=vec4(clamp(r,0.,1.)*c.a,c.a+(1.-c.a)*mur);}`;
+vec3 geo(vec2 p,float o){return mix(tuile(j,o,p-k*F),tuile(min(j+1.,30.),o,p-(1.-k)*G),k);}
+void main(){F=vec2(lit(0.),lit(1.))/T;G=vec2(lit(2.),lit(3.))/T;
+vec4 c=mix(texture2D(a,t-k*F),texture2D(b,t-(1.-k)*G),smoothstep(0.,1.,k));
+// petites ombres : sur la peau seulement, et seulement quand la tête tourne
+float n=min(1.,abs(tour)*1.25);if(c.a>.5&&n>.01){vec3 o=c.rgb/c.a;float peau=smoothstep(.30,.52,o.r)*smoothstep(.07,.17,o.r-o.b);
+if(peau>.01){vec3 q=geo(t,0.);float h=q.b*255.;vec3 N;N.xy=(q.rg*255.-128.)/127.;N.z=sqrt(max(.04,1.-dot(N.xy,N.xy)));
+vec3 L=normalize(vec3(sign(tour)*.80,-.38,.75));vec2 dir=normalize(L.xy);float pente=L.z/length(L.xy),occ=0.;
+for(int i=1;i<=9;i++){float s=float(i)*6.;occ=max(occ,smoothstep(2.,14.,geo(t+dir*s/T,0.).b*255.-h-s*pente*.75)*(1.-float(i)/11.));}
+float x=dot(N,L)-.35*occ,s1=1.-smoothstep(.40,.62,x),s2=1.-smoothstep(.12,.34,x);
+c.rgb*=mix(vec3(1.),vec3(.90,.845,.83),s1*n*peau)*mix(vec3(1.),vec3(.90,.85,.84),s2*n*peau);}}
+gl_FragColor=c;}`;
 const P=g.createProgram();for(const[k,s]of[[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,FS]]){const o=g.createShader(k);g.shaderSource(o,s);g.compileShader(o);g.attachShader(P,o)}g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return;g.useProgram(P);
 g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);const l=g.getAttribLocation(P,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
-const U=n=>g.getUniformLocation(P,n),uj=U('j'),uk=U('k');['a','b','f'].forEach((n,i)=>g.uniform1i(U(n),i));g.uniform1i(U('g'),4);const ul=U('lum'),ut=U('temps'),un=U('nuit'),um=U('meche'),uc=U('teinte'),tc=[1,.93,.78];
+const U=n=>g.getUniformLocation(P,n),uj=U('j'),uk=U('k');['a','b','f'].forEach((n,i)=>g.uniform1i(U(n),i));g.uniform1i(U('g'),4);const ut=U('tour');
 const lire1=async(src,pre)=>{const m=new Image();m.src=src;await m.decode();const x=g.createTexture();g.activeTexture(g.TEXTURE3);g.bindTexture(g.TEXTURE_2D,x);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,pre);g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,m);for(const[a,v]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,a,v);return x};
 const vues=[];let bas=C,haut=C;
 try{const[fl,c,re]=await Promise.all([lire1('img/flux.png',false),lire1('img/vue-15.webp',true),lire1('img/relief.webp',false)]);vues[C]=c;g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,fl);g.activeTexture(g.TEXTURE4);g.bindTexture(g.TEXTURE_2D,re)}catch(e){return}
-dessin=(v,L=[411,-120],n=0)=>{const sec=document.documentElement.dataset.vue==='securise',ci=sec?[.72,1,.86]:[1,.93,.78];ci.forEach((x,i)=>tc[i]+=(x-tc[i])*.08);g.uniform3f(ul,L[0],L[1],400);g.uniform1f(ut,n/1000%1000);g.uniform1f(un,nuit);g.uniform2f(um,meche[0],meche[1]);g.uniform3f(uc,...tc);v=Math.max(bas,Math.min(haut,v));const i=Math.max(bas,Math.min(Math.floor(v),haut-1,29)),d=Math.min(haut,i+1);
-const taille=Math.min(devicePixelRatio||1,1.5)*qualite,w=Math.round(corps.clientWidth*1.5*taille),h=Math.round(corps.clientHeight*1.14*taille);if(toile.width!==w||toile.height!==h){toile.width=w;toile.height=h;g.viewport(0,0,w,h)}
-g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,vues[i]);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,vues[d]);g.uniform1f(uj,i);g.uniform1f(uk,d===i?0:v-i);g.drawArrays(g.TRIANGLE_STRIP,0,4);if(photo.style.visibility!=='hidden')photo.style.visibility='hidden';return v};
+dessin=v=>{v=Math.max(bas,Math.min(haut,v));const i=Math.max(bas,Math.min(Math.floor(v),haut-1,29)),d=Math.min(haut,i+1);
+const taille=Math.min(devicePixelRatio||1,2),w=Math.round(corps.clientWidth*taille),h=Math.round(corps.clientHeight*taille);if(toile.width!==w||toile.height!==h){toile.width=w;toile.height=h;g.viewport(0,0,w,h)}
+g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,vues[i]);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,vues[d]);g.uniform1f(uj,i);g.uniform1f(ut,ARC[i]+(ARC[d]-ARC[i])*(v-i));g.uniform1f(uk,d===i?0:v-i);g.drawArrays(g.TRIANGLE_STRIP,0,4);if(photo.style.visibility!=='hidden')photo.style.visibility='hidden';return v};
 toile.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(boucle);dessin=null;toile.style.display='none';photo.style.visibility=''});
 new IntersectionObserver(o=>{const v=o[o.length-1].isIntersecting;if(v&&!boucle&&dessin)boucle=requestAnimationFrame(anime);if(!v){cancelAnimationFrame(boucle);boucle=0}}).observe(moi);
 // les vues s'ajoutent en s'éloignant du centre ; la tête ne va que jusqu'où elles sont chargées
